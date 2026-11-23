@@ -1,0 +1,5 @@
+RewriteEngine On
+# Block direct web access to internals
+RewriteRule ^(lib|storage)/ - [F,L]
+RewriteRule ^\.env - [F,L]
+RewriteRule ^seed\.php$ - [F,L]
