@@ -1,0 +1,10 @@
+{
+    "name": "ecommerce-mailer",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Nodemailer service that the PHP shop calls to send order emails.",
+    "main": "server.js",
+    "scripts": {"start": "node server.js"},
+    "engines": {"node": ">=18"},
+    "dependencies": {"nodemailer": "^6.9.0"}
+}
