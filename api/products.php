@@ -2,8 +2,6 @@
 require_once __DIR__ . '/../lib/db.php';
 require_once __DIR__ . '/../lib/http.php';
 
-use MongoDB\BSON\Regex;
-
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') fail('Method not allowed', 405);
 
 try {
@@ -11,7 +9,7 @@ try {
 
     $q = trim((string)($_GET['q'] ?? ''));
     if ($q !== '') {
-        $rx = new Regex(preg_quote($q, '/'), 'i');
+        $rx = ['$regex' => preg_quote($q, '/'), '$options' => 'i'];
         $filter['$or'] = [['name' => $rx], ['description' => $rx], ['category' => $rx]];
     }
     $cat = trim((string)($_GET['category'] ?? ''));
