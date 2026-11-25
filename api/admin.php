@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 try {
     switch ($action) {
         case 'logout':
-            session_destory();
+            session_destroy();
             json_out(['ok' => true]);
         
         case 'products':
@@ -60,7 +60,7 @@ try {
                 json_out(['ok' => true, 'id' => (string)$id]);
             }
             $doc['createdAt'] = time();
-            json_out(['ok' => true, 'id' => db_insert('products', $docs)]);
+            json_out(['ok' => true, 'id' => db_insert('products', $doc)]);
 
         case 'delete_prodcut':
             $id = oid($in['id'] ?? '');
