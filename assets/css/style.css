@@ -156,7 +156,7 @@ main{
     color:var(--accent-ink);
     border:0;
     border-radius:10px;
-    padding:10px 16px;
+    padding:13px 20px;
     font:inherit;
     font-weight:600;
     cursor:pointer
@@ -207,12 +207,13 @@ main{
     border-bottom:1px solid var(--line)
 }
 .drawer-head h2{
-    margin:0
+    margin:0;
+    font-size:1.5rem
 }
 .drawer-head button{
     border:0;
     background:none;
-    font-size:28px;
+    font-size:36px;
     cursor:pointer
 }
 .drawer-body{
@@ -226,30 +227,36 @@ main{
 }
 .line{
     display:grid;
-    grid-template-columns:56px 1fr auto;
+    grid-template-columns:72px 1fr auto;
     gap:12px;
     padding:10px 0;
     border-bottom:1px solid var(--line);
     align-items:center
 }
 .line img{
-    width:56px;
-    height:56px;
+    width:72px;
+    height:72px;
     object-fit:cover;
     border-radius:8px
 }
 .line .nm{
     font-weight:600;
-    font-size:14px
+    font-size:16px
 }
-
+.qty{
+    display:inline-flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:2px;
+    margin-top:6px
+}
 .qty button{
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: auto;
     height: auto;
-    padding: .25em .6em;
+    padding: .4em .8em;
     font-size:clamp(.8rem, 1.2vw + .5rem, 1rem);
     line-height: 1;
     border: 1px solid var(--line);
@@ -259,10 +266,48 @@ main{
     cursor: pointer
 }
 .qty button:not(.rm){
-    min-width: 1.9em;
+    border-radius: .4em;
+    display:grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    min-width: 0;
+    line-height: 1;
+    text-align: center;
+    transition: background .15s, color .15s, border-color .15s
+}
+.qty .qty-input{
+    width: 3rem;
+    height: 2rem;
+    padding: 0 .25em;
+    text-align: center;
+    font: inherit;
+    font-size: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: #fff;
+    color: var(--ink);
+    -moz-appearance: textfield;
+    appearance: textfield
+}
+.qty .qty-input::-webkit-outer-spin-button,
+.qty .qty-input::-webkit-inner-spin-button{
+    -webkit-appearance: none;
+    margin: 0
+}
+.qty .qty-input:focus{
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(31,95,74,.25)
+}
+.qty button:not(.rm):hover:not(:disabled){
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink)
 }
 .qty buttom.rm{
-    margin-left: 8px;
+    margin-left: 12px;
     background:var(--danger);
     border-color: var(--danger);
     color: #fff
@@ -292,7 +337,7 @@ main{
 }
 .summary .tot{
     font-weight:700;
-    font-size:18px;
+    font-size:20px;
     border-top:1px solid var(--line);
     margin-top:6px;
     padding-top:8px

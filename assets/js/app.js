@@ -100,9 +100,7 @@
       return `<div class="line">
         <img src="${esc(p.image || PLACEHOLDER)}" alt="" onerror="this.src='${PLACEHOLDER}'">
         <div><div class="nm">${esc(p.name)}</div><div class="muted">${fmt(p.price)}</div>
-          <div class="qty"><button data-dec="${p.id}" aria-label="Decrease">−</button><span>${l.qty}</span>
-          <button data-inc="${p.id}" aria-label="Increase" ${l.qty >= p.stock ? 'disabled' : ''}>+</button>
-          <button class="rm" data-rm="${p.id}">Remove</button></div></div>
+          <div class="qty"><button data-dec="${p.id}" aria-label="Decrease">−</button><input class="qty-input" type="number" inputmode="numeric" min="1" max="${p.stock}" value="${l.qty}" data-qty="${p.id}" aria-label="Quantity"><button data-inc="${p.id}" aria-label="Increase" ${l.qty >= p.stock ? 'disabled' : ''}>+</button><button class="rm" data-rm="${p.id}">Remove</button></div></div>
         <b>${fmt(p.price * l.qty)}</b></div>`;
     }).join('') : '<p class="muted">Your cart is empty.</p>';
     $('#cartFoot').innerHTML = lines.length
@@ -173,6 +171,16 @@
     else if (t.dataset.rm) setQty(t.dataset.rm, 0);
     else if (t.id === 'goCheckout') openCheckout();
   });
+
+  document.addEventListener('change', (e) => {
+  const input = e.target.closest('input[data-qty]');
+  if (!input) return;
+  const id = input.dataset.qty;
+  let v = parseInt(input.value, 10);
+  if (isNaN(v)) v = state.cart.find((x) => x.id === id)?.qty || 1;
+  setQty(id, Math.max(1, v));
+  });
+
   $('#cartBtn').onclick = () => openDrawer(true);
   $('#closeCart').onclick = $('#overlay').onclick = () => openDrawer(false);
   $('#cancelCheckout').onclick = () => $('#modal').classList.add('hidden');
