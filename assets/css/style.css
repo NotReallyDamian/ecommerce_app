@@ -14,7 +14,7 @@
 }
 body{
     margin:0;
-    font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;
     background:var(--bg);color:var(--ink)
 }
 .hidden{
@@ -242,28 +242,46 @@ main{
     font-weight:600;
     font-size:14px
 }
-.qty{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    margin-top:4px
-}
+
 .qty button{
-    width:26px;
-    height:26px;
-    border:1px solid var(--line);
-    background:#fff;
-    border-radius:6px;
-    cursor:pointer
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    padding: .25em .6em;
+    font-size:clamp(.8rem, 1.2vw + .5rem, 1rem);
+    line-height: 1;
+    border: 1px solid var(--line);
+    border-radius: .4em;
+    background: #fff;
+    color: var(--ink); 
+    cursor: pointer
 }
-.rm{
-    background:none;
-    border:0;
-    color:var(--danger);
-    cursor:pointer;
-    font-size:12px;
-    padding:0;
-    margin-left:8px
+.qty button:not(.rm){
+    min-width: 1.9em;
+}
+.qty buttom.rm{
+    margin-left: 8px;
+    background:var(--danger);
+    border-color: var(--danger);
+    color: #fff
+}
+.qty button.rm:hover{
+    background:var(--bg)
+}
+.rm:hover{
+    background: #8f1d17;
+    border-color: #8f1d17;
+    color: #fff
+}
+.qty button:focus-visible,.rm:focus-visible{
+    outline:2px solid var(--ink);
+    outline-offset:2px
+}
+.qty button:disabled{
+    opacity:.4;
+    cursor:not-allowed
 }
 .summary div{
     display:flex;
