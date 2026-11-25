@@ -1,4 +1,4 @@
-<?php require_once __DIR__ . '/lib/config.php'; $store = htmlspecialchars(cfg('STORE_NAME', 'Northwind Goods')); ?>
+<?php require_once __DIR__ . '/lib/config.php'; $store = htmlspecialchars(cfg('STORE_NAME', 'Garage Market')); ?>
 <!doctype html>
 <html lang="en">
 <head>
