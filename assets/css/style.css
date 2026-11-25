@@ -268,7 +268,9 @@ main{
     color: #fff
 }
 .qty button.rm:hover{
-    background:var(--bg)
+    background: #8f1d17;
+    border-color: #8f1d17;
+    color: #fff;
 }
 .rm:hover{
     background: #8f1d17;
