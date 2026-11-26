@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="./"><?= $store ?></a>
-  <button id="cartBtn" class="cart-btn" aria-label="Open cart">Cart <span id="cartCount">0</span></button>
+<header class="top" style="position: relative; justify-content: flex-end; gap: 1rem;">
+  <a class="brand" href="./" style="position: absolute; left: 50%; transform: translateX(-50%);"><?= $store ?></a>
+  <button id="cartBtn" class="cart-btn" aria-label="Open cart">Cart 🛒<span id="cartCount">0</span></button>
 </header>
 
 <main>

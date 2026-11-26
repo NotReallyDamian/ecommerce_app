@@ -5,20 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title><?= $store ?> – Admin</title>
+<title><?= $store ?> – Admin Panel</title>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <div id="loginView" class="login hidden">
-  <h2>Admin login</h2>
+  <h2>Admin Log-in</h2>
   <form id="loginForm"><input type="password" id="pw" placeholder="Password" required autofocus>
-  <button class="btn" style="width:100%">Sign in</button><p class="error" id="loginErr"></p></form>
+  <button class="btn" style="width:100%">Sign-in</button><p class="error" id="loginErr"></p></form>
 </div>
 
 <div id="app" class="admin hidden">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <h1 style="margin:0"><?= $store ?> admin</h1>
-    <div><a href="./" class="btn ghost sm" style="text-decoration:none">View shop</a> <button id="logout" class="btn ghost sm">Log out</button></div>
+  <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center">
+    <h1 style="grid-column:2;grid-row:1;margin:0;text-align:center"><?= $store ?> Admin Panel</h1>
+    <div style="grid-column:3;grid-row:1;justify-self:end"><a href="./" class="btn ghost sm" style="text-decoration:none">View shop</a> <button id="logout" class="btn ghost sm">Log out</button></div>
   </div>
   <div class="tabs"><button data-tab="products" class="on">Products</button><button data-tab="orders">Orders</button></div>
 

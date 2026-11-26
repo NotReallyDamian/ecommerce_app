@@ -40,7 +40,7 @@ body{
 }
 .brand{
     font-weight:700;
-    font-size:20px;
+    font-size:26px;
     color: rgb(0, 0, 0);
     text-decoration:none;
     letter-spacing:-.02em
@@ -49,8 +49,8 @@ body{
     background:var(--ink);
     color:#fff;
     border:0;
-    border-radius:999px;
-    padding:8px 16px;
+    border-radius:9px;
+    padding:10px 10px;
     font:inherit;
     cursor:pointer
 }
