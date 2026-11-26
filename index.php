@@ -16,7 +16,6 @@
 <main>
   <section class="filters" aria-label="Filters">
     <input id="q" type="search" placeholder="Search products…">
-    <select id="category"><option value="">All categories</option></select>
     <select id="sort">
       <option value="newest">Newest</option>
       <option value="price_asc">Price: low to high</option>
@@ -28,7 +27,13 @@
     <label class="chk"><input id="inStock" type="checkbox"> In stock only</label>
   </section>
   <p id="status" class="muted" role="status"></p>
-  <section id="grid" class="grid"></section>
+  <div class="catalog-layout">
+    <aside class="category-sidebar" aria-label="Product categories">
+      <h2>Categories</h2>
+      <div id="categoryList" class="category-options"></div>
+    </aside>
+    <section id="grid" class="grid" aria-label="Products"></section>
+  </div>
 </main>
 
 <div id="overlay" class="overlay hidden"></div>

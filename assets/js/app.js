@@ -13,7 +13,7 @@
   // catalog functions
   function params() {
     const p = new URLSearchParams();
-    const q = $('#q').value.trim(), cat = $('#category').value, min = $('#min').value, max = $('#max').value;
+    const q = $('#q').value.trim(), cat = $('input[name="category"]:checked', $('#categoryList'))?.value || '', min = $('#min').value, max = $('#max').value;
     if (q) p.set('q', q); if (cat) p.set('category', cat);
     if (min) p.set('min', min); if (max) p.set('max', max);
     if ($('#inStock').checked) p.set('inStock', '1');
@@ -42,9 +42,18 @@
   }
 
   function fillCategories(cats) {
-    const sel = $('#category'), cur = sel.value;
-    const opts = '<option value="">All categories</option>' + cats.map((c) => `<option>${esc(c)}</option>`).join('');
-    if (sel.dataset.sig !== opts) { sel.innerHTML = opts; sel.dataset.sig = opts; sel.value = cur; }
+    const list = $('#categoryList');
+    const cur = $('input[name="category"]:checked', list)?.value || '';
+    const sig = JSON.stringify(cats);
+    if (list.dataset.sig !== sig) {
+      list.innerHTML = [
+        `<label><input type="radio" name="category" value=""> All Categories</label>`,
+        ...cats.map((category) => `<label><input type="radio" name="category" value="${esc(category)}"> ${esc(category)}</label>`),
+      ].join('');
+      list.dataset.sig = sig;
+    }
+    const selected = [...list.querySelectorAll('input[name="category"]')].find((input) => input.value === cur);
+    (selected || $('input[name="category"][value=""]', list)).checked = true;
   }
 
   function stockLabel(s) {
@@ -191,7 +200,8 @@
   let timer;
   const debounced = () => { clearTimeout(timer); timer = setTimeout(() => loadProducts(), 250); };
   ['q', 'min', 'max'].forEach((id) => $('#' + id).addEventListener('input', debounced));
-  ['category', 'sort', 'inStock'].forEach((id) => $('#' + id).addEventListener('change', () => loadProducts()));
+  $('#categoryList').addEventListener('change', () => loadProducts());
+  ['sort', 'inStock'].forEach((id) => $('#' + id).addEventListener('change', () => loadProducts()));
 
   loadProducts();
   setInterval(() => { if (!document.hidden) loadProducts(true); }, 15000); // live stock refresh
