@@ -36,7 +36,7 @@ if (!SECRET) {
     process.exit(1);
 }
 
-const port = partseInt(env('SMTP_PORT', '587'), 10);
+const port = parseInt(env('SMTP_PORT', '587'), 10);
 const transporter = nodemailer.createTransport({
     host: env('SMTP_HOST'),
     port,
