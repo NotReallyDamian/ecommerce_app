@@ -28,7 +28,7 @@ function start_session(): void {
         session_set_cookie_params([
             'httponly' => true, 
             'samesite' => 'Strict',
-            'secure' => !empty($_SERVER['HTTPS']),
+            'secure' => !empty($_SERVER['HTTPS']) || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'),
         ]);
         session_start();
     }
