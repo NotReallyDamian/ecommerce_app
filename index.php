@@ -50,9 +50,7 @@
       <form id="checkoutForm">
         <label>Full name<input name="name" required maxlength="120" autocomplete="name"></label>
         <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
         <label>Shipping address<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
-        <label>Order notes (optional)<textarea name="notes" rows="2"></textarea></label>
         <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div id="checkoutSummary" class="summary"></div>
         <p id="formError" class="error"></p>
