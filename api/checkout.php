@@ -14,7 +14,6 @@ $c = $in['customer'] ?? [];
 $customer = [
     'name' => trim((string)($c['name'] ?? '')),
     'email' => trim((string)($c['email'] ?? '')),
-    'phone' => trim((string)($c['phone'] ?? '')),
     'address' => trim((string)($c['address'] ?? '')),
 ];
 $notes = trim((string)($in['notes'] ?? ''));
