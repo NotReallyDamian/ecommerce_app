@@ -78,7 +78,7 @@
       <td><b>${esc(o.orderNumber)}</b></td><td>${esc(o.createdAt)}</td>
       <td>${esc(o.customer.name)}<br><span class="muted">${esc(o.customer.email)}</span><br><span class="muted">${esc(o.customer.address)}</span></td>
       <td>${o.items.map((i) => `${esc(i.name)} ×${i.qty}`).join('<br>')}</td>
-      <td>${fmt(o.total)}<br><span class="muted">tax ${fmt(o.tax)}</span></td>
+      <td>${fmt(o.total)}</td>
       <td><span class="pill" title="${esc(o.email?.detail || '')}">${esc(o.email?.status || '')}</span></td>
       <td><select data-status="${o.id}">${STATUSES.map((s) => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')
       || '<tr><td colspan="7" class="muted">No orders yet.</td></tr>';

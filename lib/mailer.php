@@ -61,13 +61,13 @@ function build_order_email(array $o): array {
         . '<th style="text-align:left;padding:6px 10px">Item</th><th style="padding:6px 10px">Qty</th>'
         . '<th style="text-align:right;padding:6px 10px">Price</th><th style="text-align:right;padding:6px 10px">Total</th></tr></thead><tbody>'
         . $rows . '</tbody></table>'
-        . '<p style="text-align:right">Subtotal: ' . money($o['subtotal']) . '<br>Tax (' . round($o['taxRate'] * 100, 2) . '%): '
-        . money($o['tax']) . '<br><b style="font-size:18px">Total: ' . money($o['total']) . '</b></p></div>';
+        . '<p style="text-align:right">Subtotal: ' . money($o['subtotal']) . '<br>'
+        . '<b style="font-size:18px">Total: ' . money($o['total']) . '</b></p></div>';
 
     $text = "New order {$o['orderNumber']} ({$o['createdAt']})\n\n"
         . "Customer: {$c['name']} <{$c['email']}>\nPhone: " . ($c['phone'] ?: '-') . "\nShip to: {$c['address']}\n"
         . ($o['notes'] ? "Notes: {$o['notes']}\n" : '') . "\n$lines\n"
-        . 'Subtotal: ' . money($o['subtotal']) . "\nTax: " . money($o['tax']) . "\nTOTAL: " . money($o['total']) . "\n";
+        . 'Subtotal: ' . money($o['subtotal']) . "\nTOTAL: " . money($o['total']) . "\n";
 
     return [$html, $text];
 

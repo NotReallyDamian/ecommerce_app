@@ -39,7 +39,7 @@ try {
     $cats = array_keys($cats);
     sort($cats);
 
-    json_out(['products' => $products, 'categories' => $cats, 'taxRate' => tax_rate(), 'serverTime' => time()]);
+    json_out(['products' => $products, 'categories' => $cats, 'serverTime' => time()]);
 } catch (Throwable $e) {
     error_log($e->getMessage());
     fail('Could not load products. Is MongoDB running?', 500);

@@ -63,8 +63,6 @@ try {
 
     $subtotal = 0;
     foreach ($items as $it) $subtotal += $it['price'] * $it['qty'];
-    $rate = tax_rate();
-    $tax = (int)round($subtotal * $rate);
 
     $order = [
         'orderNumber' => 'ORD-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(3))),
@@ -72,9 +70,7 @@ try {
         'notes' => $notes,
         'items' => $items,
         'subtotal' => $subtotal,
-        'taxRate' => $rate,
-        'tax' => $tax,
-        'total' => $subtotal + $tax,
+        'total' => $subtotal,
         'status' => 'new',
         'createdAt' => date('Y-m-d H:i:s'),
         'email' => ['status' => 'pending'],
@@ -95,7 +91,6 @@ try {
         'ok' => true,
         'orderNumber' => $order['orderNumber'],
         'subtotal' => $subtotal,
-        'tax' => $tax,
         'total' => $order['total'],
     ]);
 } catch (Throwable $e) {
