@@ -68,6 +68,7 @@
   </div>
 </div>
 
+<script>window.SHOP = { taxRate: <?= json_encode((float)cfg('TAX_RATE', '0.07')) ?> };</script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
