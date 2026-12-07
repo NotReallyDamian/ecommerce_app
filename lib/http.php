@@ -33,3 +33,7 @@ function start_session(): void {
         session_start();
     }
 }
+
+function tax_rate(): float {
+    return (float)cfg('TAX_RATE', '0.07');
+}

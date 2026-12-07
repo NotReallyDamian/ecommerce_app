@@ -4,7 +4,7 @@
   const fmt = (c) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
   const PLACEHOLDER = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='%23ecebe6'/></svg>";
 
-  const state = { products: [], cart: loadCart() };
+  const state = { products: [], cart: loadCart(), taxRate: window.SHOP.taxRate };
 
   function loadCart() { try { return JSON.parse(localStorage.getItem('cart') || '[]'); } catch { return []; } }
   function saveCart() { try { localStorage.setItem('cart', JSON.stringify(state.cart)); } catch {} }
@@ -30,6 +30,7 @@
       if (!r.ok) throw new Error(d.error);
       if (seq !== loadSeq) return;
       state.products = d.products;
+      state.taxRate = d.taxRate;
       fillCategories(d.categories);
       renderGrid();
       reconcileCart();
@@ -88,12 +89,14 @@
 
   function totals() {
     const subtotal = state.cart.reduce((s, l) => s + (byId(l.id)?.price || 0) * l.qty, 0);
-    return { subtotal, total: subtotal };
+    const tax = Math.round(subtotal * state.taxRate);
+    return { subtotal, tax, total: subtotal + tax };
   }
 
   function summaryHTML() {
     const t = totals();
     return `<div><span>Subtotal</span><span>${fmt(t.subtotal)}</span></div>
+      <div><span>Tax (${+(state.taxRate * 100).toFixed(2)}%)</span><span>${fmt(t.tax)}</span></div>
       <div class="tot"><span>Total</span><span>${fmt(t.total)}</span></div>`;
   }
 
