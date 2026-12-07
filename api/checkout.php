@@ -64,7 +64,7 @@ try {
     $subtotal = 0;
     foreach ($items as $it) $subtotal += $it['price'] * $it['qty'];
     $rate = tax_rate();
-    $tax = (int)round($subtotal *  rate);
+    $tax = (int)round($subtotal *  $rate);
 
     $order = [
         'orderNumber' => 'ORD-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(3))),
