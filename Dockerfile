@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libssl-dev pkg-
  && pecl install mongodb && docker-php-ext-enable mongodb \
  && a2enmod headers \
  && rm -rf /var/lib/apt/lists/*
+RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" 
 COPY --from=mailer /usr/local/bin/node /usr/local/bin/node
 WORKDIR /var/www/html
 COPY . .
